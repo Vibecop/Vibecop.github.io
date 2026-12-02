@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ClutchBadge from "@/components/ClutchBadge";
 import HeroDashboard from "@/components/HeroDashboard";
 import VelocityPlan from "@/components/VelocityPlan";
@@ -225,6 +226,17 @@ export default function IndexPage() {
     </div>
   ))}
 </div>
+        {/* Keyword-anchored links into the tool pages, which stay out of the menu. */}
+        <p data-reveal className="mx-auto mt-10 max-w-3xl text-center text-base text-muted">
+          Built with an AI tool? See what we check in a{" "}
+          <Link href="/audits/lovable" className="text-brand">Lovable security audit</Link>, a{" "}
+          <Link href="/audits/claude-code" className="text-brand">Claude Code audit</Link>, a{" "}
+          <Link href="/audits/cursor" className="text-brand">Cursor code audit</Link>, a{" "}
+          <Link href="/audits/bolt" className="text-brand">Bolt app audit</Link> or a{" "}
+          <Link href="/audits/replit" className="text-brand">Replit app audit</Link>, or read about our{" "}
+          <Link href="/vibe-code-audit" className="text-brand">vibe code audit</Link> and{" "}
+          <Link href="/ai-code-audit" className="text-brand">AI code audit</Link>.
+        </p>
       </Section>
 
       <Section>

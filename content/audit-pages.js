@@ -8,6 +8,40 @@
  * extractable list rather than prose. One route renders all of them, so the
  * shape cannot drift page to page.
  */
+/* Shared by the pages that carry buying detail, so price, timing and the
+   deliverable read the same everywhere they appear. */
+const startSection = (heading) => ({
+  heading,
+  body: [
+    "Start with a free 30-minute scoping call: tell us what you built and what worries you, and we tell you which audit fits, or whether you need one at all. Request it through the contact form.",
+    "A Focused Audit of one critical workflow starts at $450. The Lite Audit starts at $1,200 and the Full Audit at $2,900. Most audits are delivered in 3–7 business days, depending on codebase size.",
+  ],
+});
+docker ps --format '{{.Names}}\t{{.Status}}'
+
+const deliverableSection = (heading) => ({
+  heading,
+  body: [
+    "Every audit ends in a written report, not a scanner export. It opens with a production readiness score and an executive summary a non-technical founder can act on. Each finding then states what it is, what it costs the business, how to fix it and how long the fix takes.",
+    "The findings are ordered into a fix roadmap by severity and business impact, so your team, or ours, knows exactly what to do first.",
+  ],
+  link: {
+    href: "/case-studies/legacy-secret-admin-access",
+    label: "Read a real audit: one committed secret, admin access to three of four APIs",
+  },
+});
+
+const priceFaq = (name) => ({
+  question: `How much does a ${name} cost?`,
+  answer:
+    "A Focused Audit of one critical workflow starts at $450. The Lite Audit starts at $1,200 and the Full Audit at $2,900. A free 30-minute scoping call tells you which one you need.",
+});
+
+const timingFaq = (name) => ({
+  question: `How long does a ${name} take?`,
+  answer: "Most audits are delivered in 3–7 business days, depending on codebase size and scope.",
+});
+
 export const AUDIT_PAGES = [
   {
     path: "ai-software-audit",
@@ -37,11 +71,13 @@ export const AUDIT_PAGES = [
 
   {
     path: "ai-code-audit",
-    h1: "Codebase Audit",
-    title: "Codebase Audit | Independent Line-Level Codebase Review",
+    h1: "AI Code Audit",
+    title: "AI Code Audit Service | Human-Verified Review of AI-Generated Code",
+    description:
+      "Senior engineers review AI-generated code line by line for security, logic and scale risks, then hand you a prioritized fix list in 3–7 business days.",
     definition:
-      "A codebase audit is an independent line-level review of an application's source code. Vibecop reads the code the way a senior engineer would in review, checking correctness, error handling, data validation, concurrency, duplication and dead paths, and reports what is wrong rather than what merely looks unusual.",
-    checksTitle: "What does a codebase audit check?",
+      "An AI code audit is an independent line-level review of source code written with AI tools such as Cursor, Claude Code, Lovable, Bolt or Copilot. Vibecop reads the code the way a senior engineer would in review, checking correctness, error handling, data validation, concurrency, duplication and dead paths, and reports what is wrong rather than what merely looks unusual.",
+    checksTitle: "What does an AI code audit check?",
     checks: [
       { name: "Correctness", detail: "Logic that passes a demo and fails on the second case: off-by-one bounds, inverted conditions, wrong operator precedence." },
       { name: "Error handling", detail: "Swallowed exceptions, empty catch blocks, and failures that return success to the caller." },
@@ -58,6 +94,48 @@ export const AUDIT_PAGES = [
       { name: "Test quality", detail: "Tests that assert the implementation rather than the behaviour, and suites that pass with the feature deleted." },
       { name: "Readability", detail: "Naming, structure, and comments, judged by whether a new engineer can safely change the file." },
       { name: "Consistency", detail: "Competing patterns for the same job, a common signature of code written quickly by many hands." },
+    ],
+    sections: [
+      {
+        heading: "AI code audit vs codebase audit",
+        body: [
+          "A codebase audit is a line-level review of an application's source code, whoever wrote it. An AI code audit is the same review aimed at code that was generated rather than typed, by Cursor, Claude Code, Copilot, Lovable, Bolt or any other assistant. The checks are the same. What changes is where we expect the problems to be.",
+          "AI-generated code usually compiles, passes its own tests and works in a demo. The defects sit in what the prompt never mentioned: the second user, the failed payment, the request that arrives twice, the input nobody validated. Human review catches those because it asks what the code should do, not only what it does.",
+        ],
+      },
+      {
+        heading: "Where AI-generated code goes wrong",
+        body: [
+          "Authorization is the most common critical finding. Assistants write a working login quickly. They are far less reliable at checking, on every endpoint, that the person asking owns the record they asked for.",
+          "The next pattern is duplication and drift. Each session solves the problem in front of it, so the same rule ends up implemented three times, slightly differently, and a later fix lands in only one copy. Close behind come swallowed errors, secrets committed during fast iteration, packages added for a single function, and tests that mirror the implementation and still pass when the feature is broken.",
+        ],
+      },
+      deliverableSection("What the AI code audit service delivers"),
+      startSection("AI code audit price and timing"),
+    ],
+    faqs: [
+      {
+        question: "Can an AI tool audit AI-generated code?",
+        answer:
+          "It can catch part of it. Scanners and AI reviewers are good at known patterns, such as a vulnerable package or an obvious injection. They are weak at judging whether the code does the right thing for your business, and they report a lot of noise. Vibecop runs automated analysis first, then a senior engineer verifies every finding, removes false positives and adds the problems no tool flags, such as a missing ownership check.",
+      },
+      {
+        question: "Do I need to be technical to commission a code audit?",
+        answer:
+          "No. Many clients are non-technical founders. The report opens with a plain-language summary and a production readiness score, and every finding states its business impact before its technical detail. On the free 30-minute call we explain which audit fits and what we need from you, which is usually just repository access.",
+      },
+      {
+        question: "Which AI coding tools do you review code from?",
+        answer:
+          "Cursor, Claude Code, Lovable, Bolt, Replit, v0, Base44 and Copilot, plus the Supabase backends many of them use. Hand-written and mixed codebases are reviewed the same way.",
+      },
+      priceFaq("AI code audit"),
+      timingFaq("AI code audit"),
+      {
+        question: "Will you fix what the audit finds?",
+        answer:
+          "If you want us to. We can implement the critical fixes, add tests around the risky paths and stay on as ongoing assurance from $750 a month. Your own team can also work straight from the report.",
+      },
     ],
   },
 
@@ -169,7 +247,9 @@ export const AUDIT_PAGES = [
     path: "vibe-code-audit",
     navLabel: "Vibe Code Audit",
     h1: "Vibe Code Audit: Security, Architecture & Production Readiness",
-    title: "Vibe Code Audit | Security & Production Readiness Review of Vibe-Coded Apps",
+    title: "Vibe Code Audit & Vibe Coding Security Review | Vibecop",
+    description:
+      "Vibe coding audit for apps built with Cursor, Lovable, Bolt, Replit or Claude Code. Senior engineers find security and scale risks before launch. From $450.",
     definition:
       "Vibe code audits are technical reviews of applications built using AI coding tools such as Cursor, Claude Code, Lovable, Bolt, Replit, v0, Base44 and Copilot, including their Supabase backends. Vibecop reads the system no one has fully reviewed: the generated architecture, the security defaults, the database schema and the abandoned experiments. It then reports what is safe to ship, what must be fixed first, and what has to be rebuilt.",
     checksTitle: "What does a vibe code audit check?",
@@ -221,13 +301,8 @@ export const AUDIT_PAGES = [
           "We audit apps built with Lovable, Bolt, Replit, v0, Base44, Cursor and Claude Code, and the Supabase backends most of them sit on. Copilot-assisted and hand-written code are covered too.",
         ],
       },
-      {
-        heading: "Price, timing and how to start",
-        body: [
-          "Start with a free 30-minute scoping call: tell us what you built and what worries you, and we tell you which audit fits, or whether you need one at all. Request it through the contact form.",
-          "A Focused Audit of one critical workflow starts at $450. The Lite Audit starts at $1,200 and the Full Audit at $2,900. Most audits are delivered in 3–7 business days, depending on codebase size.",
-        ],
-      },
+      deliverableSection("What you get from a vibe code audit"),
+      startSection("Price, timing and how to start"),
       {
         heading: "After the audit",
         body: [
@@ -235,6 +310,30 @@ export const AUDIT_PAGES = [
           "Vibecop is based in Pakistan and works with teams worldwide.",
         ],
       },
+    ],
+    faqs: [
+      {
+        question: "What is a vibe audit?",
+        answer:
+          "\"Vibe audit\" is shorthand for a vibe code audit: an independent review of an app built mostly by prompting an AI tool. It checks security, database rules, architecture and production readiness, on the assumption that no senior engineer has read the code yet.",
+      },
+      {
+        question: "Is a vibe code security audit the same as a penetration test?",
+        answer:
+          "No. A vibe code security audit reviews the code and configuration: access control, database policies, secrets, payments and integrations. Penetration testing actively attacks the running app, and is available as a separately scoped add-on to the Full Audit.",
+      },
+      {
+        question: "Can you audit an app I built without writing any code myself?",
+        answer:
+          "Yes, that is the most common case. You share the repository or an export of the project and tell us what the app does. The report is written so a non-technical founder can decide what to fix first.",
+      },
+      {
+        question: "When should I get a vibe coding audit?",
+        answer:
+          "Before you take real user data, before an enterprise customer runs their own security review, and before investor technical diligence. Earlier is cheaper: a structural problem found before launch is a week of work, and after a year of features it is a rewrite.",
+      },
+      priceFaq("vibe code audit"),
+      timingFaq("vibe code audit"),
     ],
   },
 
@@ -266,11 +365,14 @@ export const AUDIT_PAGES = [
 
   {
     path: "audits/lovable",
-    h1: "Lovable App Audit",
-    title: "Lovable App Audit | Independent Review of Lovable-Built Applications",
+    navLabel: "Lovable Audit",
+    h1: "Lovable Code & Security Audit",
+    title: "Lovable Security Audit & Code Review | Vibecop",
+    description:
+      "About to launch a Lovable app? We check Supabase RLS, exposed keys, auth and business logic, and give you a prioritized fix plan before real users arrive.",
     definition:
-      "A Lovable app audit is an independent technical review of an application generated with Lovable. Vibecop reviews the generated frontend, the backend and database configuration behind it, and the auth and access rules, checking whether data is genuinely protected server-side before the product takes real users, payments, or an enterprise customer.",
-    checksTitle: "What does a Lovable app audit check?",
+      "A Lovable code audit is an independent security and code review of an application generated with Lovable. Vibecop reviews the generated frontend, the backend and database configuration behind it, and the auth and access rules, checking whether data is genuinely protected server-side before the product takes real users, payments, or an enterprise customer.",
+    checksTitle: "What does a Lovable security audit check?",
     checks: [
       { name: "Row-level security", detail: "Whether database policies exist on every table, and whether they actually restrict what they claim to." },
       { name: "Client-side keys", detail: "What the public client key can reach if someone calls the database directly, bypassing your UI." },
@@ -287,6 +389,42 @@ export const AUDIT_PAGES = [
       { name: "Scalability", detail: "The point at which the generated design stops carrying your traffic, in concrete numbers." },
       { name: "Maintainability", detail: "Whether an engineer can take this over and change it safely." },
       { name: "Production readiness", detail: "Backups, monitoring, error visibility, environment separation, and rollback." },
+    ],
+    sections: [
+      {
+        heading: "Where Lovable apps fail",
+        body: [
+          "Most Lovable apps run on Supabase, and the browser talks to the database directly with a public key. That design is safe only if every table has row-level security policies that really restrict access. The failure we see most is a table with RLS switched off, or a policy that checks a user is logged in but not that the row belongs to them, so any signed-in user can read everyone's data by calling the API without the interface.",
+          "The other recurring patterns: business rules enforced only in React components, edge functions that trust whatever the client sends, payment webhooks that never verify the signature, storage buckets left public, and service-role keys that ended up somewhere the browser can reach.",
+        ],
+      },
+      {
+        heading: "Lovable site audit: testing the live app from outside",
+        body: [
+          "We also review the deployed site the way an attacker sees it: what the JavaScript bundle exposes, what the public API returns to an anonymous visitor or to a second account, which stored files can be opened by URL, and which security headers are missing. That shows what is exposed today, not only what the code could allow.",
+        ],
+      },
+      deliverableSection("What you get from a Lovable code audit"),
+      startSection("Lovable security audit price and timing"),
+    ],
+    faqs: [
+      {
+        question: "Is a Lovable app secure enough for production?",
+        answer:
+          "It can be, but not by default. Lovable produces working apps quickly. Whether the data is protected depends on the database policies, functions and keys behind the app, and those are rarely reviewed before launch. An audit tells you which parts are safe to ship and which have to change first.",
+      },
+      {
+        question: "Isn't an automated security scan enough for a Lovable app?",
+        answer:
+          "A scan flags known patterns, such as RLS switched off on a table. It cannot tell whether a policy that is switched on matches your business rules, whether an edge function checks ownership, or whether a webhook can be replayed. A senior engineer checks those by hand.",
+      },
+      {
+        question: "What access do you need to audit a Lovable app?",
+        answer:
+          "The code repository (Lovable can sync a project to GitHub) and read access to the backend configuration: schema, policies, functions and storage settings. We agree the exact access on the free scoping call.",
+      },
+      priceFaq("Lovable security audit"),
+      timingFaq("Lovable code audit"),
     ],
   },
 
@@ -319,7 +457,9 @@ export const AUDIT_PAGES = [
   {
     path: "audits/claude-code",
     h1: "Claude Code Audit",
-    title: "Claude Code Audit | Independent Review of Claude Code Projects",
+    title: "Claude Code Audit: Senior Review Before You Ship | Vibecop",
+    description:
+      "Built it with Claude Code? Senior engineers check security, architecture and scale risks, then hand you a prioritized fix list in 3–7 business days.",
     definition:
       "A Claude Code audit is an independent technical review of a codebase built with Claude Code's agentic workflow. Vibecop reviews the result of many autonomous multi-file sessions, covering architecture, security, tool and MCP configuration, and consistency. It reports where agent-authored changes introduced risk that no human reviewed in full.",
     checksTitle: "What does a Claude Code audit check?",
@@ -339,6 +479,43 @@ export const AUDIT_PAGES = [
       { name: "Error handling", detail: "Failure paths that log and continue where they should stop." },
       { name: "Performance", detail: "Request-path work, N+1 queries, and cost under real concurrency." },
       { name: "Production readiness", detail: "Deployment, monitoring, backups, rollback, and operational ownership." },
+    ],
+    sections: [
+      {
+        heading: "Where Claude Code projects fail",
+        body: [
+          "Claude Code works across many files in one session, and long sessions produce large diffs that get accepted after a skim. The result is usually a codebase that runs well and that no human has read end to end. Its structure grows session by session, so you find two ways of doing the same job, a helper rewritten because the original was out of context, and a migration a later session quietly worked around.",
+          "The security findings follow the pattern of other AI-built code: authorization missing on internal and admin routes, input trusted because the prompt said it would be clean, and secrets in environment files the agent could read. Claude Code projects add one more layer, the agent's own setup: what MCP servers can reach, which commands the permission settings allow, and which hooks run with no human watching.",
+        ],
+      },
+      {
+        heading: "What a Claude Code auditor reviews",
+        body: [
+          "To audit Claude Code work, we review the output, not the prompts. We read the code in the repository today, check it against what CLAUDE.md says the rules are, and test the paths that matter: who can read which record, what happens when a payment fails, and what the system does when two requests arrive at once.",
+          "Then we review the agent configuration that will keep changing the code after the audit, so the fixes are not undone in the next session.",
+        ],
+      },
+      deliverableSection("What you get from a Claude Code audit"),
+      startSection("Claude Code audit price and timing"),
+    ],
+    faqs: [
+      {
+        question: "Can Claude Code audit its own code?",
+        answer:
+          "It can review code and will find real issues, especially when asked specific questions. What it cannot provide is independence: the model that made a design choice is unlikely to flag that choice as wrong, and it has no view of your business risk. An independent audit has a senior engineer verify every finding and decide what matters most.",
+      },
+      {
+        question: "Is my Claude Code app production ready?",
+        answer:
+          "Ask four questions. Does every endpoint check who is asking? Is there a tested backup and restore? Would you notice an outage before a customer told you? Could another engineer safely change the code? If any answer is no or unknown, it is not ready yet. The audit answers all four with evidence.",
+      },
+      {
+        question: "Do you review CLAUDE.md, hooks and MCP configuration?",
+        answer:
+          "Yes. We check whether the project instructions encode the constraints that matter, what each connected MCP server and its credentials can reach, and which commands and hooks can run without a person approving them.",
+      },
+      priceFaq("Claude Code audit"),
+      timingFaq("Claude Code audit"),
     ],
   },
 

@@ -6,6 +6,7 @@ import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import AuditButton from "@/components/AuditButton";
+import Accordion from "@/components/Accordion";
 import { AUDIT_PAGES, AUDIT_PAGE_MAP, inAuditMenu } from "@/content/audit-pages";
 
 /*
@@ -26,9 +27,9 @@ export async function generateMetadata({ params }) {
   if (!page) return {};
   return {
     title: { absolute: page.title },
-    /* First sentence only: the full definition runs 300+ characters and search
-       results cut at ~155. The whole definition still leads the page. */
-    description: page.definition.split(". ")[0] + ".",
+    /* A written meta description where the page has one; otherwise the
+       definition's first sentence, since results cut at ~155 characters. */
+    description: page.description ?? page.definition.split(". ")[0] + ".",
     alternates: { canonical: `/${page.path}` },
   };
 }
@@ -85,13 +86,41 @@ export default async function AuditLandingPage({ params }) {
                     {paragraph}
                   </p>
                 ))}
+                {section.link && (
+                  <Link href={section.link.href} className="mt-5 inline-flex items-center gap-2 text-base font-medium text-brand">
+                    {section.link.label}
+                    <i className="fa-solid fa-arrow-right text-sm" aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             ))}
           </div>
         </Section>
       )}
 
-      <Section tone={page.sections ? undefined : "surface"}>
+      {page.faqs && (
+        <Section tone={page.sections ? undefined : "surface"}>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: page.faqs.map(({ question, answer }) => ({
+                  "@type": "Question",
+                  name: question,
+                  acceptedAnswer: { "@type": "Answer", text: answer },
+                })),
+              }),
+            }}
+          />
+          <SectionHeading title={`${page.h1}: frequently asked questions`} />
+          <Accordion items={page.faqs} className="mx-auto mt-12 max-w-4xl" />
+        </Section>
+      )}
+
+      {/* bands alternate, so the tone depends on how many optional bands ran */}
+      <Section tone={!page.sections === !page.faqs ? "surface" : undefined}>
         <SectionHeading
           title="Other audits"
           lede="Each audit answers a different question. Most engagements combine two or three."
