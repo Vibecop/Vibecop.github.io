@@ -17,7 +17,6 @@ const startSection = (heading) => ({
     "A Focused Audit of one critical workflow starts at $450. The Lite Audit starts at $1,200 and the Full Audit at $2,900. Most audits are delivered in 3–7 business days, depending on codebase size.",
   ],
 });
-docker ps --format '{{.Names}}\t{{.Status}}'
 
 const deliverableSection = (heading) => ({
   heading,
