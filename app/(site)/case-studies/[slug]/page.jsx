@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AUDIT_PAGE_MAP } from "@/content/audit-pages";
+import { PLANS } from "@/content/pricing";
 import PageBanner from "@/components/PageBanner";
 import CallToAction from "@/components/CallToAction";
 import Section from "@/components/ui/Section";
@@ -38,6 +39,8 @@ export default async function CaseStudyPage({ params }) {
   if (!study) notFound();
 
   const d = study.detail;
+  /* price read from the pricing data so the two never disagree */
+  const plan = PLANS.find((p) => p.name === study.plan);
 
   return (
     <>
@@ -46,6 +49,15 @@ export default async function CaseStudyPage({ params }) {
       <Section>
         <div data-reveal className="mx-auto max-w-4xl">
           <p className="text-base text-muted">{d.context}</p>
+          {plan && (
+            <p className="mt-6 text-base text-muted">
+              Plan: <span className="font-semibold text-white">{plan.name}</span>, from {plan.price}.{" "}
+              <Link href="/pricing" className="inline-flex items-center gap-2 font-medium text-brand">
+                See all plans
+                <i className="fa-solid fa-arrow-right text-sm" aria-hidden="true" />
+              </Link>
+            </p>
+          )}
         </div>
 
         {/* the four-up fact strip the reports open with */}

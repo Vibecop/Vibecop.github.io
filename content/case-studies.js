@@ -18,6 +18,7 @@
 export const CASE_STUDIES = [
   {
     slug: "realtime-auth-gap",
+    plan: "Vibecop Lite Audit",
     audits: ["ai-security-audit", "ai-code-audit"],
     category: "Security",
     sector: "Creator platform",
@@ -127,6 +128,7 @@ export const CASE_STUDIES = [
   },
   {
     slug: "legacy-secret-admin-access",
+    plan: "Vibecop Focused Audit",
     audits: ["ai-security-audit", "ai-code-audit"],
     category: "Security",
     sector: "E-commerce",
@@ -231,6 +233,7 @@ export const CASE_STUDIES = [
   },
   {
     slug: "automation-ceiling-before-campaign",
+    plan: "Vibecop Full Audit",
     audits: ["ai-architecture-audit", "ai-production-readiness-audit"],
     category: "Architecture",
     sector: "Fintech",
