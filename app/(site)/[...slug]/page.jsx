@@ -45,8 +45,38 @@ export default async function AuditLandingPage({ params }) {
     (p) => p.path !== page.path && (!inAuditMenu(page) || inAuditMenu(p)),
   );
 
+  const url = `https://vibecop.io/${page.path}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: page.h1,
+        description: page.description ?? page.definition,
+        url,
+        provider: { "@id": "https://vibecop.io/#organization" },
+        areaServed: "Worldwide",
+        /* the Focused Audit floor from startSection; Lite and Full sit above it */
+        offers: {
+          "@type": "Offer",
+          url,
+          priceSpecification: { "@type": "PriceSpecification", minPrice: 450, priceCurrency: "USD" },
+        },
+      },
+      {
+        /* mirrors the visible PageBanner trail: Home / h1 */
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://vibecop.io/" },
+          { "@type": "ListItem", position: 2, name: page.h1, item: url },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* The definition paragraph is the banner lede so it sits directly under
           the h1: it is written to be lifted out of the page on its own. */}
       <PageBanner title={page.h1} breadcrumb={page.h1} lede={page.definition} />

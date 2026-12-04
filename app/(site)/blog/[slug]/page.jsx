@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AUDIT_PAGE_MAP } from "@/content/audit-pages";
 import PageBanner from "@/components/PageBanner";
 import CallToAction from "@/components/CallToAction";
 import Section from "@/components/ui/Section";
@@ -68,6 +70,21 @@ export default async function ArticlePage({ params }) {
               </li>
             ))}
           </ul>
+
+          {article.audits && (
+            <p className="mt-10 text-base text-muted">
+              Built with one of these tools? See what we check:{" "}
+              {article.audits.map((path, i) => (
+                <span key={path}>
+                  {i > 0 && ", "}
+                  <Link href={`/${path}`} className="font-medium text-brand">
+                    {AUDIT_PAGE_MAP[path].navLabel ?? AUDIT_PAGE_MAP[path].h1}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+          )}
         </article>
       </Section>
 

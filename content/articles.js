@@ -19,6 +19,7 @@ export const ARTICLES = [
       "Claude Code, Cursor, Lovable, and Bolt ship working software faster than any team could a few years ago. What they do not ship is the judgment about whether the result survives production and that gap is invisible right up until it is expensive.",
       "AI-generated code accumulates complexity that compounds silently with every new feature. Auth layers written without a reviewer, architecture that works at 100 users and quietly fails at 10,000, infrastructure hiding single points of failure behind dashboards that look fine. Automated scanning surfaces some of it. Deciding what actually threatens your launch still takes a senior engineer.",
     ],
+    audits: ["audits/claude-code", "audits/cursor", "audits/lovable", "audits/bolt", "vibe-code-audit", "ai-code-audit"],
     quote: "AI generates code fast. It doesn’t own the consequences.",
     points: [
       "Review system design and data flows before they are expensive to change",

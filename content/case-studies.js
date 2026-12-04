@@ -18,6 +18,7 @@
 export const CASE_STUDIES = [
   {
     slug: "realtime-auth-gap",
+    audits: ["ai-security-audit", "ai-code-audit"],
     category: "Security",
     sector: "Creator platform",
     title: "Bans held on every HTTP request but not the realtime socket",
@@ -126,6 +127,7 @@ export const CASE_STUDIES = [
   },
   {
     slug: "legacy-secret-admin-access",
+    audits: ["ai-security-audit", "ai-code-audit"],
     category: "Security",
     sector: "E-commerce",
     title: "A hardening pass that carried the development secret forward",
@@ -229,6 +231,7 @@ export const CASE_STUDIES = [
   },
   {
     slug: "automation-ceiling-before-campaign",
+    audits: ["ai-architecture-audit", "ai-production-readiness-audit"],
     category: "Architecture",
     sector: "Fintech",
     title: "84 leads of headroom, with a campaign booked to add 760",

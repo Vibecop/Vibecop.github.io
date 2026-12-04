@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AUDIT_PAGE_MAP } from "@/content/audit-pages";
 import PageBanner from "@/components/PageBanner";
 import CallToAction from "@/components/CallToAction";
 import Section from "@/components/ui/Section";
@@ -173,6 +175,21 @@ export default async function CaseStudyPage({ params }) {
             </tbody>
           </table>
         </div>
+
+        {study.audits && (
+          <p data-reveal className="mx-auto mt-12 max-w-3xl text-center text-base text-muted">
+            The audits behind this work:{" "}
+            {study.audits.map((path, i) => (
+              <span key={path}>
+                {i > 0 && " and "}
+                <Link href={`/${path}`} className="font-medium text-brand">
+                  {AUDIT_PAGE_MAP[path].navLabel ?? AUDIT_PAGE_MAP[path].h1}
+                </Link>
+              </span>
+            ))}
+            .
+          </p>
+        )}
 
         <div data-reveal className="mt-12 flex flex-wrap justify-center gap-4">
           <AuditButton size="lg">Request an audit</AuditButton>
