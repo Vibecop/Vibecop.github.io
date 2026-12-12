@@ -6,6 +6,7 @@ import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import AuditButton from "@/components/AuditButton";
+import { ogMeta } from "@/lib/og";
 import { FAQS } from "@/content/faqs";
 import { SERVICE_PAGES, SERVICE_PAGE_MAP } from "@/content/service-pages";
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const service = SERVICE_PAGE_MAP[slug];
   if (!service) return {};
-  return { title: service.title, description: service.lede };
+  return { title: service.title, description: service.lede, openGraph: ogMeta(`services/${slug}`) };
 }
 
 export default async function ServiceDetailPage({ params }) {

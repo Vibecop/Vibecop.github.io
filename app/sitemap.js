@@ -1,6 +1,8 @@
 /* `output: "export"` has no server to call this at request time. */
 export const dynamic = "force-static";
 
+import { execFileSync } from "node:child_process";
+
 import { SERVICE_PAGES } from "@/content/service-pages";
 import { CASE_STUDY_PAGES } from "@/content/case-studies";
 import { AUDIT_PAGES } from "@/content/audit-pages";
@@ -18,31 +20,32 @@ import { ARTICLES } from "@/content/articles";
  * is what Semrush calls an orphan. Uncomment it in content/navigation.js and
  * it belongs back here.
  */
+/* [path, files whose last commit is the page's lastmod]. Static pages are
+   dated by their own page file; data-driven ones by the content file too. */
 const PAGES = [
-  "/",
-  "/about",
-  "/about/founder",
-  "/process",
-  "/services",
-  ...SERVICE_PAGES.map(({ slug }) => `/services/${slug}`),
-  "/audits",
-  ...AUDIT_PAGES.map(({ path }) => `/${path}`),
-  "/blog",
-  ...ARTICLES.map(({ slug }) => `/blog/${slug}`),
-  "/case-studies",
-  ...CASE_STUDY_PAGES.map(({ slug }) => `/case-studies/${slug}`),
-  "/pricing",
-  "/faq",
-  "/contact",
-  "/privacy-policy",
-  "/cookie-policy",
-  "/term-of-use",
+  ...["", "/about", "/about/founder", "/process", "/services", "/audits", "/blog", "/case-studies", "/faq", "/contact", "/privacy-policy", "/cookie-policy", "/term-of-use"]
+    .map((path) => [path || "/", [`app/(site)${path}/page.jsx`]]),
+  ["/pricing", ["app/(site)/pricing/page.jsx", "content/pricing.js"]],
+  ...SERVICE_PAGES.map(({ slug }) => [`/services/${slug}`, ["content/service-pages.js"]]),
+  ...AUDIT_PAGES.map(({ path }) => [`/${path}`, ["content/audit-pages.js"]]),
+  ...ARTICLES.map(({ slug }) => [`/blog/${slug}`, ["content/articles.js"]]),
+  ...CASE_STUDY_PAGES.map(({ slug }) => [`/case-studies/${slug}`, ["content/case-studies.js"]]),
 ];
 
+/* ponytail: one file-level date per page, so an edit to one audit page
+   re-dates all of them, and shared components don't count. Fine at this
+   size; per-entry dates in content/ if it ever matters. */
+function lastmod(files) {
+  try {
+    return execFileSync("git", ["log", "-1", "--format=%cI", "--", ...files], { encoding: "utf8" }).trim() || undefined;
+  } catch {
+    return undefined; /* no git: omit the date rather than invent one */
+  }
+}
+
 export default function sitemap() {
-  const lastModified = new Date();
-  return PAGES.map((path) => ({
+  return PAGES.map(([path, files]) => ({
     url: `https://vibecop.io${path}`,
-    lastModified,
+    lastModified: lastmod(files),
   }));
 }

@@ -5,6 +5,7 @@ import PageBanner from "@/components/PageBanner";
 import CallToAction from "@/components/CallToAction";
 import Section from "@/components/ui/Section";
 import { ARTICLES, ARTICLE_MAP } from "@/content/articles";
+import { breadcrumbs } from "@/lib/breadcrumbs";
 
 export function generateStaticParams() {
   return ARTICLES.map(({ slug }) => ({ slug }));
@@ -27,16 +28,22 @@ export default async function ArticlePage({ params }) {
   const article = ARTICLE_MAP[slug];
   if (!article) notFound();
 
+  const url = `https://vibecop.io/blog/${slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: article.title,
-    description: article.description,
-    image: `https://vibecop.io${article.cover}`,
-    datePublished: article.isoDate,
-    author: { "@id": "https://vibecop.io/#organization" },
-    publisher: { "@id": "https://vibecop.io/#organization" },
-    mainEntityOfPage: `https://vibecop.io/blog/${slug}`,
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: article.title,
+        description: article.description,
+        image: `https://vibecop.io${article.cover}`,
+        datePublished: article.isoDate,
+        author: { "@id": "https://vibecop.io/#organization" },
+        publisher: { "@id": "https://vibecop.io/#organization" },
+        mainEntityOfPage: url,
+      },
+      breadcrumbs("Blog", "/blog", article.title, url),
+    ],
   };
 
   return (

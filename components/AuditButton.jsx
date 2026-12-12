@@ -10,6 +10,8 @@ import { useAuditModal } from "@/components/AuditModal";
  */
 export default function AuditButton({ children, ...props }) {
   const audit = useAuditModal();
+  /* counted by the click listener in app/layout.jsx */
+  props["data-track"] = "request_audit";
 
   if (!audit) {
     return (

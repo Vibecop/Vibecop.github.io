@@ -7,6 +7,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import AuditButton from "@/components/AuditButton";
 import Accordion from "@/components/Accordion";
+import { ogMeta } from "@/lib/og";
 import { AUDIT_PAGES, AUDIT_PAGE_MAP, inAuditMenu } from "@/content/audit-pages";
 
 /*
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }) {
        definition's first sentence, since results cut at ~155 characters. */
     description: page.description ?? page.definition.split(". ")[0] + ".",
     alternates: { canonical: `/${page.path}` },
+    openGraph: ogMeta(page.path),
   };
 }
 
@@ -56,10 +58,11 @@ export default async function AuditLandingPage({ params }) {
         url,
         provider: { "@id": "https://vibecop.io/#organization" },
         areaServed: "Worldwide",
-        /* the Focused Audit floor from startSection; Lite and Full sit above it */
+        /* the Focused Audit floor; the plans themselves live on /pricing, so
+           the offer points there rather than at this content page */
         offers: {
           "@type": "Offer",
-          url,
+          url: "https://vibecop.io/pricing",
           priceSpecification: { "@type": "PriceSpecification", minPrice: 450, priceCurrency: "USD" },
         },
       },

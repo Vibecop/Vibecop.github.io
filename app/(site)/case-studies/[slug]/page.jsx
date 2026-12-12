@@ -10,6 +10,8 @@ import Button from "@/components/ui/Button";
 import AuditButton from "@/components/AuditButton";
 import { CASE_STUDY_PAGES, CASE_STUDY_MAP } from "@/content/case-studies";
 import { cn } from "@/lib/cn";
+import { ogMeta } from "@/lib/og";
+import { breadcrumbs } from "@/lib/breadcrumbs";
 
 /* Only the studies carrying `detail` get a page; the rest stay cards on the
    index. Same prerendering as /services/[slug]. */
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const study = CASE_STUDY_MAP[slug];
   if (!study) return {};
-  return { title: study.title, description: study.detail.lede };
+  return { title: study.title, description: study.detail.lede, openGraph: ogMeta(`case-studies/${slug}`) };
 }
 
 /* Critical and high carry the alert colours; medium stays in the muted
@@ -42,8 +44,25 @@ export default async function CaseStudyPage({ params }) {
   /* price read from the pricing data so the two never disagree */
   const plan = PLANS.find((p) => p.name === study.plan);
 
+  const url = `https://vibecop.io/case-studies/${slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: study.title,
+        description: d.lede,
+        url,
+        author: { "@id": "https://vibecop.io/#organization" },
+        publisher: { "@id": "https://vibecop.io/#organization" },
+      },
+      breadcrumbs("Case Studies", "/case-studies", study.title, url),
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageBanner title={study.title} breadcrumb="Case Studies" lede={d.lede} />
 
       <Section>

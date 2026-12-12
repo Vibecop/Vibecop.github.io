@@ -68,7 +68,10 @@ const APOLLO_TRACKER = `function initApollo(){var n=Math.random().toString(36).s
 /* Google Analytics 4. Picks up utm_* params by itself, and its enhanced
    measurement counts client-side route changes as page views. */
 const GA_ID = "G-641JBP0LMK";
-const GA_BOOT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');`;
+const GA_BOOT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');` +
+  /* one listener for every tracked click: [data-track] elements by their own
+     name, any link to /pricing as view_plans_click */
+  `document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-track],a[href="/pricing"]');if(t)gtag('event',t.dataset.track||'view_plans_click',{label:t.textContent.trim().slice(0,100),page_path:location.pathname})});`;
 
 /* Saves the utm_* params a visitor landed with, so lib/web3forms.js can attach
    them to any lead they submit later, even on another page or visit. A new
