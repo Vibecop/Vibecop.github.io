@@ -76,6 +76,9 @@ export const LEGAL = {
         },
         {
           p: "We use Google Analytics to understand how visitors find and use our website, including which pages are viewed, how long visits last, and which campaigns or websites referred them. Google Analytics uses cookies and collects device, browser, and approximate location information. This data is processed by Google under its own privacy policy."
+        },
+        {
+          p: "We use Microsoft Clarity to see how visitors use our website through heatmaps and session recordings. It captures the pages you view, your clicks, scrolling and mouse movement, and device and browser information. Text you type into form fields is masked in these recordings. We use this to find and fix problems and improve our pages. Microsoft Clarity uses cookies, and this data is processed by Microsoft under the Microsoft Privacy Statement."
         }
       ]
     },
@@ -86,10 +89,10 @@ export const LEGAL = {
           p: "We may update this Privacy Policy periodically to reflect changes in our platform, services, or legal requirements. Any updates will be posted on this page with a revised effective date."
         },
         {
-          p: "If you have any questions regarding this Privacy Policy, please contact us at info@opzio.com"
+          p: "If you have any questions regarding this Privacy Policy, please contact us at hello@vibecop.io"
         },
         {
-          p: "Last Updated: October 25, 2026"
+          p: "Last Updated: December 14, 2026"
         }
       ]
     }
@@ -173,6 +176,9 @@ export const LEGAL = {
         },
         {
           p: "We use Google Analytics, which sets cookies (such as _ga) to measure visits, pages viewed, and the campaigns or websites that referred you. These cookies are governed by Google's privacy policy."
+        },
+        {
+          p: "We use Microsoft Clarity, which sets cookies (such as _clck and _clsk) to connect the pages you view into a single session for heatmaps and session recordings. These cookies are governed by the Microsoft Privacy Statement."
         }
       ]
     },
@@ -190,10 +196,10 @@ export const LEGAL = {
           ]
         },
         {
-          p: "By continuing to use this platform, you agree to the use of cookies as described in this policy. If you have any questions, please contact us at info@opzio.com"
+          p: "By continuing to use this platform, you agree to the use of cookies as described in this policy. If you have any questions, please contact us at hello@vibecop.io"
         },
         {
-          p: "Last Updated: October 25, 2026"
+          p: "Last Updated: December 14, 2026"
         }
       ]
     }
@@ -291,10 +297,10 @@ export const LEGAL = {
       heading: "11. Contact Information:",
       blocks: [
         {
-          p: "If you have questions regarding these Terms of Use, please contact us: Email: info@opzio.com Phone: +61 3 8376 6284"
+          p: "If you have questions regarding these Terms of Use, please contact us: Email: hello@vibecop.io Phone: +92 333 4677848"
         },
         {
-          p: "Last Updated: April 1, 2026"
+          p: "Last Updated: December 14, 2026"
         }
       ]
     }

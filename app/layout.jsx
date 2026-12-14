@@ -73,6 +73,10 @@ const GA_BOOT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer
      name, any link to /pricing as view_plans_click */
   `document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-track],a[href="/pricing"]');if(t)gtag('event',t.dataset.track||'view_plans_click',{label:t.textContent.trim().slice(0,100),page_path:location.pathname})});`;
 
+/* Microsoft Clarity: heatmaps and session recordings. Disclosed in
+   content/legal.js, so update both policies if this is ever swapped out. */
+const CLARITY = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zqciggtzqk");`;
+
 /* Saves the utm_* params a visitor landed with, so lib/web3forms.js can attach
    them to any lead they submit later, even on another page or visit. A new
    tagged link overwrites the old one: last campaign touch wins. */
@@ -109,6 +113,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: APOLLO_TRACKER }} />
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
         <script dangerouslySetInnerHTML={{ __html: GA_BOOT }} />
+        <script dangerouslySetInnerHTML={{ __html: CLARITY }} />
         <script dangerouslySetInnerHTML={{ __html: UTM_CAPTURE }} />
       </head>
       <body>{children}</body>
