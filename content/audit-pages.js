@@ -46,6 +46,8 @@ export const AUDIT_PAGES = [
     path: "ai-software-audit",
     h1: "Software Audit",
     title: "Software Audit | Independent Technical Review of Your Application",
+    description:
+      "Independent software audit of your code, architecture, security and infrastructure. Senior engineers verify every finding and rank the fixes. From $450.",
     definition:
       "A software audit is an independent technical review of an application, however it was built. Vibecop evaluates the codebase, architecture, security, database, infrastructure, integrations, reliability and production readiness, then has senior engineers verify and prioritize the findings.",
     checksTitle: "What does a software audit check?",
@@ -142,6 +144,8 @@ export const AUDIT_PAGES = [
     path: "ai-security-audit",
     h1: "Security Audit",
     title: "Security Audit | Independent Application Security Review",
+    description:
+      "Application security audit: auth, access control, tenant isolation, secrets and dependencies, ranked by real exploitability, not scanner scores. From $450.",
     definition:
       "A security audit is an independent security review of an application and the infrastructure it runs on. Vibecop maps the threat surface, tests authentication and authorization, inspects secrets handling, database isolation and dependency exposure, and ranks every finding by exploitability and business impact rather than by scanner severity alone.",
     checksTitle: "What does a security audit check?",
@@ -168,6 +172,8 @@ export const AUDIT_PAGES = [
     path: "ai-architecture-audit",
     h1: "Complete Architecture Audit",
     title: "Complete Architecture Audit | End-to-End Review of System Architecture",
+    description:
+      "Architecture audit of your whole system, from data model to deployment. Find what breaks as users and team grow, while changes are still cheap. From $450.",
     definition:
       "A complete architecture audit is an independent review of the structure of a whole system, from data model to deployment. Vibecop maps service boundaries, data ownership, coupling and request paths as they exist in the code, then judges which of them hold as load, team size and feature scope grow, and sequences the changes that are still cheap to make.",
     checksTitle: "What does a complete architecture audit check?",
@@ -194,6 +200,8 @@ export const AUDIT_PAGES = [
     path: "ai-agent-audit",
     h1: "AI Agent Audit",
     title: "AI Agent Audit | Security and Reliability Review of LLM Agents",
+    description:
+      "AI agent audit for LLM products in production: prompt injection, tool permissions, cost limits and silent failures, checked by senior engineers. From $450.",
     definition:
       "An AI agent audit is an independent review of a product that runs LLM agents in production. Vibecop examines the prompt and context pipeline, tool permissions, memory and retrieval, output handling, cost and rate limits, evaluation and failure behaviour, and reports where an agent can be manipulated, can act beyond its intended authority, or can fail without anyone noticing.",
     checksTitle: "What does an AI agent audit check?",
@@ -220,6 +228,8 @@ export const AUDIT_PAGES = [
     path: "ai-production-readiness-audit",
     h1: "Production Readiness Audit",
     title: "Production Readiness Audit | Pre-Launch Review for Software Teams",
+    description:
+      "Production readiness audit before launch: deployment, rollback, backups, monitoring and security basics, so a real incident is not the test. From $450.",
     definition:
       "A production readiness audit is an independent pre-launch review of an application. Vibecop checks whether the system can be deployed, monitored, recovered and supported by a real team under real load, covering deployment, backups, observability, error handling, security baseline, performance and operational ownership before launch rather than after the first incident.",
     checksTitle: "What does a production readiness audit check?",
@@ -370,6 +380,8 @@ export const AUDIT_PAGES = [
     path: "audits/cursor",
     h1: "Cursor Code Audit",
     title: "Cursor Code Audit | Independent Review of Cursor-Built Applications",
+    description:
+      "Cursor code audit for apps built with Cursor's AI agent. We re-read diffs accepted in bulk to find security and consistency risks before launch. From $450.",
     definition:
       "A Cursor code audit is an independent technical review of an application built with Cursor's AI editor and agent. Vibecop reviews the code produced across many agent sessions for security, architecture, data handling and consistency, and reports where large accepted diffs introduced risk that review inside the editor did not catch.",
     checksTitle: "What does a Cursor code audit check?",
@@ -467,6 +479,8 @@ export const AUDIT_PAGES = [
     path: "audits/bolt",
     h1: "Bolt App Audit",
     title: "Bolt App Audit | Independent Review of Bolt-Built Applications",
+    description:
+      "Bolt app audit before real users arrive. We check database rules, exposed keys, auth and deployment, and give you a prioritized fix plan. From $450.",
     definition:
       "A Bolt app audit is an independent technical review of an application built with Bolt. Vibecop reviews the generated stack end to end (frontend, backend, database rules, deployment configuration and integrations) and reports what needs fixing before a prototype that shipped in an afternoon carries real users and real data.",
     checksTitle: "What does a Bolt app audit check?",
@@ -558,6 +572,8 @@ export const AUDIT_PAGES = [
     path: "audits/replit",
     h1: "Replit App Audit",
     title: "Replit App Audit | Independent Review of Replit-Built Applications",
+    description:
+      "Replit app audit before production traffic. We check secrets, auth, database durability and deployment, and what must change to move hosting. From $450.",
     definition:
       "A Replit app audit is an independent technical review of an application built and hosted on Replit. Vibecop reviews the generated code, the auth and database configuration, secrets handling and deployment setup, and reports what has to change before the project carries production traffic or moves onto infrastructure you own.",
     checksTitle: "What does a Replit app audit check?",
