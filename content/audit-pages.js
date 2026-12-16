@@ -250,7 +250,7 @@ export const AUDIT_PAGES = [
     description:
       "Vibe coding audit for apps built with Cursor, Lovable, Bolt, Replit or Claude Code. Senior engineers find security and scale risks before launch. From $450.",
     definition:
-      "Vibe code audits are technical reviews of applications built using AI coding tools such as Cursor, Claude Code, Lovable, Bolt, Replit, v0, Base44 and Copilot, including their Supabase backends. Vibecop reads the system no one has fully reviewed: the generated architecture, the security defaults, the database schema and the abandoned experiments. It then reports what is safe to ship, what must be fixed first, and what has to be rebuilt.",
+      "A vibe code audit, also called a vibe code review, is a technical review of an application built using AI coding tools such as Cursor, Claude Code, Lovable, Bolt, Replit, v0, Base44 and Copilot, including its Supabase backend. Vibecop reads the system no one has fully reviewed: the generated architecture, the security defaults, the database schema and the abandoned experiments. It then reports what is safe to ship, what must be fixed first, and what has to be rebuilt.",
     checksTitle: "What does a vibe code audit check?",
     checks: [
       { name: "What is actually there", detail: "A full map of the codebase, including the routes, jobs, and tables nobody remembers asking for." },
@@ -283,14 +283,26 @@ export const AUDIT_PAGES = [
       {
         heading: "Vibe coding security audit",
         body: [
-          "A vibe coding security audit concentrates on the part of a vibe coded app that fails worst and soonest. AI tools generate working authentication far more reliably than they generate correct authorization, so the login screen usually holds while the endpoint behind it never checks who is asking.",
+          "A vibe code security review concentrates on the part of an AI-built app that fails worst and soonest. AI tools generate working authentication far more reliably than they generate correct authorization, so the login screen usually holds while the endpoint behind it never checks who is asking.",
           "We test vibe coded app security from outside the interface: calling the API directly, querying the database with the public client key, and requesting objects belonging to another account. Then we check what a leak would cost: secrets in the repo or the client bundle, tenant data separated only by an application filter, and audit trails that do not exist yet.",
+        ],
+      },
+      {
+        heading: "Common vibe coding security risks",
+        body: [
+          "Missing permission checks on the server, secrets in the code or browser bundle, weak database rules, and payment webhooks nobody verifies. The checklist below turns each one into a check you can run yourself.",
+        ],
+      },
+      {
+        heading: "Vibe coded website audit: testing the live site",
+        body: [
+          "We also check your deployed site the way an attacker sees it: what the public code exposes, what the API returns to a stranger, and which files open by URL. A vibe coded site audit shows what is exposed today, not only what the code could allow.",
         ],
       },
       {
         heading: "When to run a vibe coded app audit",
         body: [
-          "The three moments that force the question are the same every time: before you take real user data, before an enterprise customer runs their own security review, and before an investor's technical diligence reads the repo. Each one puts the codebase in front of someone who did not build it.",
+          "Is your vibe code production ready? Check before you take real user data, before an enterprise customer runs their own security review, and before an investor's technical diligence reads the repo. Each of those three moments puts the codebase in front of someone who did not build it.",
           "Auditing earlier is cheaper. A structural problem found before launch is a week of work; the same problem found after a year of features built on top of it is a rewrite. If you are close to any of those three moments, the audit is worth running now rather than after.",
         ],
       },
@@ -300,10 +312,23 @@ export const AUDIT_PAGES = [
           "We audit apps built with Lovable, Bolt, Replit, v0, Base44, Cursor and Claude Code, and the Supabase backends most of them sit on. Copilot-assisted and hand-written code are covered too.",
         ],
       },
-      deliverableSection("What you get from a vibe code audit"),
+      deliverableSection("What our vibe coding audit services include"),
+      {
+        heading: "Vibe coded app checklist: 8 checks before launch",
+        list: [
+          "Every database table has access rules, and the rules check who owns each row.",
+          "The server checks permissions. Hidden buttons do not count.",
+          "No secret keys in the repo or in the browser code.",
+          "Payment webhooks verify their signature.",
+          "Private files cannot be opened by guessing a URL.",
+          "Signup, password reset and costly endpoints have rate limits.",
+          "Backups exist, and someone has tested restoring one.",
+          "Errors are logged where your team will see them.",
+        ],
+      },
       startSection("Price, timing and how to start"),
       {
-        heading: "After the audit",
+        heading: "After the audit: we can fix your vibe coded app",
         body: [
           "The audit tells you what to fix. We can also do the fixing: we implement the critical fixes, add tests around the paths that take money or delete data, harden deployment and monitoring, then stay on as ongoing assurance from $750 a month.",
           "Vibecop is based in Pakistan and works with teams worldwide.",
@@ -330,6 +355,11 @@ export const AUDIT_PAGES = [
         question: "When should I get a vibe coding audit?",
         answer:
           "Before you take real user data, before an enterprise customer runs their own security review, and before investor technical diligence. Earlier is cheaper: a structural problem found before launch is a week of work, and after a year of features it is a rewrite.",
+      },
+      {
+        question: "What happens in a vibe coded app audit?",
+        answer:
+          "Senior engineers review your code, database rules and live app, then give you a written report with a prioritized fix list.",
       },
       priceFaq("vibe code audit"),
       timingFaq("vibe code audit"),
@@ -370,10 +400,10 @@ export const AUDIT_PAGES = [
     description:
       "About to launch a Lovable app? We check Supabase RLS, exposed keys, auth and business logic, and give you a prioritized fix plan before real users arrive.",
     definition:
-      "A Lovable code audit is an independent security and code review of an application generated with Lovable. Vibecop reviews the generated frontend, the backend and database configuration behind it, and the auth and access rules, checking whether data is genuinely protected server-side before the product takes real users, payments, or an enterprise customer.",
+      "A Lovable code audit is an independent Lovable security review and code review of an app generated with Lovable. Vibecop reviews the generated frontend, the backend and database configuration behind it, and the auth and access rules, checking whether data is genuinely protected server-side before the product takes real users, payments, or an enterprise customer.",
     checksTitle: "What does a Lovable security audit check?",
     checks: [
-      { name: "Row-level security", detail: "Whether database policies exist on every table, and whether they actually restrict what they claim to." },
+      { name: "Row-level security", detail: "We test your Lovable Supabase RLS policies table by table, so each user can only reach their own data." },
       { name: "Client-side keys", detail: "What the public client key can reach if someone calls the database directly, bypassing your UI." },
       { name: "Server-side authorization", detail: "Permission enforced in the backend rather than by hiding routes in the interface." },
       { name: "Auth flows", detail: "Signup, login, password reset, email confirmation, and session lifetime." },
@@ -391,31 +421,37 @@ export const AUDIT_PAGES = [
     ],
     sections: [
       {
-        heading: "Where Lovable apps fail",
+        heading: "Lovable app security: where Lovable apps fail",
         body: [
           "Most Lovable apps run on Supabase, and the browser talks to the database directly with a public key. That design is safe only if every table has row-level security policies that really restrict access. The failure we see most is a table with RLS switched off, or a policy that checks a user is logged in but not that the row belongs to them, so any signed-in user can read everyone's data by calling the API without the interface.",
-          "The other recurring patterns: business rules enforced only in React components, edge functions that trust whatever the client sends, payment webhooks that never verify the signature, storage buckets left public, and service-role keys that ended up somewhere the browser can reach.",
+          "Other common Lovable security issues include business rules enforced only in React components, edge functions that trust whatever the client sends, payment webhooks that never verify the signature, storage buckets left public, and service-role keys that ended up somewhere the browser can reach.",
         ],
       },
       {
         heading: "Lovable site audit: testing the live app from outside",
         body: [
-          "We also review the deployed site the way an attacker sees it: what the JavaScript bundle exposes, what the public API returns to an anonymous visitor or to a second account, which stored files can be opened by URL, and which security headers are missing. That shows what is exposed today, not only what the code could allow.",
+          "A Lovable website audit reviews the deployed site the way an attacker sees it: what the JavaScript bundle exposes, what the public API returns to an anonymous visitor or to a second account, which stored files can be opened by URL, and which security headers are missing. That shows what is exposed today, not only what the code could allow.",
         ],
       },
       deliverableSection("What you get from a Lovable code audit"),
+      {
+        heading: "Lovable app due diligence for founders raising money",
+        body: [
+          "Before an investor's technical team reads your code, get an independent written report showing what is sound, what needs fixing, and how long it will take.",
+        ],
+      },
       startSection("Lovable security audit price and timing"),
     ],
     faqs: [
       {
-        question: "Is a Lovable app secure enough for production?",
+        question: "Is my Lovable app secure enough for production?",
         answer:
           "It can be, but not by default. Lovable produces working apps quickly. Whether the data is protected depends on the database policies, functions and keys behind the app, and those are rarely reviewed before launch. An audit tells you which parts are safe to ship and which have to change first.",
       },
       {
         question: "Isn't an automated security scan enough for a Lovable app?",
         answer:
-          "A scan flags known patterns, such as RLS switched off on a table. It cannot tell whether a policy that is switched on matches your business rules, whether an edge function checks ownership, or whether a webhook can be replayed. A senior engineer checks those by hand.",
+          "A Lovable security scan is a useful first step, but no automated scan can guarantee that an app is secure. A scan flags known patterns, such as RLS switched off on a table. It cannot tell whether a policy that is switched on matches your business rules, whether an edge function checks ownership, or whether a webhook can be replayed. A senior engineer checks those by hand.",
       },
       {
         question: "What access do you need to audit a Lovable app?",

@@ -114,11 +114,16 @@ export default async function AuditLandingPage({ params }) {
             {page.sections.map((section) => (
               <div key={section.heading} data-reveal className="mt-14 first:mt-0">
                 <h2 className="text-h2">{section.heading}</h2>
-                {section.body.map((paragraph) => (
+                {section.body?.map((paragraph) => (
                   <p key={paragraph} className="mt-5 text-base text-muted">
                     {paragraph}
                   </p>
                 ))}
+                {section.list && (
+                  <ol className="mt-5 list-decimal space-y-2 pl-6 text-base text-muted">
+                    {section.list.map((item) => <li key={item}>{item}</li>)}
+                  </ol>
+                )}
                 {section.link && (
                   <Link href={section.link.href} className="mt-5 inline-flex items-center gap-2 text-base font-medium text-brand">
                     {section.link.label}
